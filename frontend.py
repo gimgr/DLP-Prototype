@@ -290,6 +290,7 @@ if not st.session_state.logged_in:
                         st.error(error)
 
                 elif create_user(new_username, new_password, role):
+                    audit.user_created(new_username, role=role)
                     st.success("Account created!")
 
                 else:
